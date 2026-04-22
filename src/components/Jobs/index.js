@@ -60,6 +60,7 @@ class Jobs extends Component {
     employeeTypeList: [],
     minimumSalary: '',
     searchInput: '',
+    locationList: [],
   }
 
   componentDidMount() {
@@ -113,13 +114,17 @@ class Jobs extends Component {
   }
 
   renderJobsList = () => {
-    const {jobsList} = this.state
-    const renderJobsList = jobsList.length > 0
+    const {jobsList, locationList} = this.state
 
-    return renderJobsList ? (
+    const filteredJobs =
+      locationList.length === 0
+        ? jobsList
+        : jobsList.filter(job => locationList.includes(job.location))
+
+    return filteredJobs.length > 0 ? (
       <div className="all-jobs-container">
         <ul className="jobs-list">
-          {jobsList.map(job => (
+          {filteredJobs.map(job => (
             <JobCard jobData={job} key={job.id} />
           ))}
         </ul>
@@ -128,12 +133,11 @@ class Jobs extends Component {
       <div className="no-jobs-view">
         <img
           src="https://assets.ccbp.in/frontend/react-js/no-jobs-img.png"
-          className="no-jobs-img"
           alt="no jobs"
         />
         <h1 className="no-jobs-heading">No Jobs Found</h1>
         <p className="no-jobs-description">
-          We could not find any jobs. Try other filters.
+          We could not find any jobs. Try other filters
         </p>
       </div>
     )
@@ -211,6 +215,26 @@ class Jobs extends Component {
     }
   }
 
+  changeLocationList = location => {
+    const {locationList} = this.state
+
+    if (locationList.includes(location)) {
+      this.setState(
+        {
+          locationList: locationList.filter(each => each !== location),
+        },
+        this.getJobs,
+      )
+    } else {
+      this.setState(
+        prevState => ({
+          locationList: [...prevState.locationList, location],
+        }),
+        this.getJobs,
+      )
+    }
+  }
+
   changeSearchInput = event => {
     this.setState({searchInput: event.target.value})
   }
@@ -236,6 +260,7 @@ class Jobs extends Component {
               getJobs={this.getJobs}
               changeSalary={this.changeSalary}
               changeEmployeeList={this.changeEmployeeList}
+              changeLocationList={this.changeLocationList}
             />
             <div className="search-input-jobs-list-container">
               <div className="search-input-container-desktop">

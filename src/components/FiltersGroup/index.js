@@ -48,7 +48,6 @@ const FiltersGroup = props => {
   const onSelectEmployeeType = event => {
     const {changeEmployeeList} = props
     changeEmployeeList(event.target.value)
-    // console.log(event.target.value)
   }
 
   const renderTypeOfEmployment = () => {
@@ -81,6 +80,44 @@ const FiltersGroup = props => {
       </div>
     )
   }
+
+  const onChangeLocation = event => {
+    const {changeLocationList} = props
+    changeLocationList(event.target.value)
+  }
+
+  const renderLocationFilters = () => (
+    <div className="location-container">
+      <h1 className="employment-type-heading">Location</h1>
+      <ul className="employee-type-list-container">
+        <li className="employee-item">
+          <input
+            type="checkbox"
+            id="hyderabad"
+            value="Hyderabad"
+            className="check-input"
+            onChange={onChangeLocation}
+          />
+          <label htmlFor="hyderabad" className="check-label">
+            Hyderabad
+          </label>
+        </li>
+
+        <li className="employee-item">
+          <input
+            type="checkbox"
+            id="delhi"
+            value="Delhi"
+            className="check-input"
+            onChange={onChangeLocation}
+          />
+          <label htmlFor="delhi" className="check-label">
+            Delhi
+          </label>
+        </li>
+      </ul>
+    </div>
+  )
 
   const renderSalaryRange = () => {
     const {salaryRangesList} = props
@@ -124,8 +161,13 @@ const FiltersGroup = props => {
       {renderSearchInput()}
       <ProfileDetails />
       <hr className="horizontal-line" />
+
       {renderTypeOfEmployment()}
       <hr className="horizontal-line" />
+
+      {renderLocationFilters()}
+      <hr className="horizontal-line" />
+
       {renderSalaryRange()}
     </div>
   )
